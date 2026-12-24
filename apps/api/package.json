@@ -1,0 +1,45 @@
+{
+  "name": "@ivy/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ivy/contracts": "workspace:*",
+    "@ivy/database": "workspace:*",
+    "@ivy/permissions": "workspace:*",
+    "@ivy/utilities": "workspace:*",
+    "@ivy/validation": "workspace:*",
+    "@nestjs/common": "^11.0.12",
+    "@nestjs/core": "^11.0.12",
+    "@nestjs/platform-express": "^11.0.12",
+    "@nestjs/swagger": "^11.0.7",
+    "@nestjs/throttler": "^6.4.0",
+    "argon2": "^0.43.0",
+    "cookie-parser": "^1.4.7",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.2",
+    "pdfkit": "^0.16.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "xlsx": "^0.18.5",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.1",
+    "@types/jsonwebtoken": "^9.0.9",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.15.0",
+    "@types/pdfkit": "^0.13.8",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

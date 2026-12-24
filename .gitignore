@@ -1,0 +1,15 @@
+node_modules
+dist
+.next
+.env
+.env.local
+.env.*.local
+*.log
+*.tsbuildinfo
+*.zip
+uploads
+playwright-report
+test-results
+coverage
+backups/*.dump
+backups/*.enc

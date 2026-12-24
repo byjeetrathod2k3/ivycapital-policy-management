@@ -1,0 +1,23 @@
+# Ivy Capital IBOS Reverse Proxy (Caddy)
+# Replace {$APP_DOMAIN} with your production domain for automatic Let's Encrypt HTTPS.
+
+{$APP_DOMAIN:localhost} {
+    encode gzip zstd
+
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "geolocation=(), microphone=(), camera=()"
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'self'; frame-ancestors 'self';"
+    }
+
+    handle /api/* {
+        reverse_proxy api:4000
+    }
+
+    handle {
+        reverse_proxy web:3000
+    }
+}

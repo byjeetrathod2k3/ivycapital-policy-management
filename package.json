@@ -1,0 +1,29 @@
+{
+  "name": "ivy-capital-ibos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ivy Capital Insurance Business Operating System (Insure360 Core)",
+  "packageManager": "pnpm@12.28.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev:api": "pnpm --filter @ivy/api dev",
+    "dev:web": "pnpm --filter @ivy/web dev",
+    "dev:worker": "pnpm --filter @ivy/worker dev",
+    "start:api": "pnpm --filter @ivy/api start",
+    "start:web": "pnpm --filter @ivy/web exec next start -H 0.0.0.0 -p 3000",
+    "start:worker": "pnpm --filter @ivy/worker start",
+    "db:generate": "pnpm --filter @ivy/database prisma:generate",
+    "db:migrate": "pnpm --filter @ivy/database prisma:migrate",
+    "db:migrate:deploy": "pnpm --filter @ivy/database prisma:migrate:deploy",
+    "db:seed": "pnpm --filter @ivy/database seed",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test:unit": "pnpm --filter @ivy/tests test:unit",
+    "test:integration": "pnpm --filter @ivy/tests test:integration",
+    "test:e2e": "pnpm --filter @ivy/tests test:e2e"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "tsx": "^4.19.4"
+  }
+}
